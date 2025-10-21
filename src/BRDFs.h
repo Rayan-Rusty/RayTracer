@@ -45,8 +45,8 @@ namespace dae
 			Vector3 reflect =Vector3::Reflect(-l , n);
 			float angle = Vector3::Dot(reflect, v);
 
-			ColorRGB phongReflection =colors::White *(ks * powf(angle, exp));
-			return {phongReflection};
+			const float  phongReflection =(ks * powf(angle, exp));
+			return {phongReflection,phongReflection, phongReflection };
 		}
 
 		/**

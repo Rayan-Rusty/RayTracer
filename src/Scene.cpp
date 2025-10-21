@@ -261,8 +261,8 @@ namespace dae {
 		AddPlane({ 0.f, 0.f, 10.f }, { 0.f, 0.f,-1.f }, matLambert_GrayBlue);
 		AddPlane({ 0.f, 0.f, 0.f }, { 0.f, 1.f,0.f }, matLambert_GrayBlue);
 		AddPlane({ 0.f, 10.f, 0.f }, { 0.f, -1.f,0.f }, matLambert_GrayBlue);
-		AddPlane({ 5.f, 10.f, 0.f }, { -1.f, 0.f,0.f }, matLambert_GrayBlue);
-		AddPlane({ -5.f, 0.f, 10.f }, { 1.f, 0.f,0.f }, matLambert_GrayBlue);
+		AddPlane({ 5.f, 0.f, 0.f }, { -1.f, 0.f,0.f }, matLambert_GrayBlue);
+		AddPlane({ -5.f, 0.f, 0.f }, { 1.f, 0.f,0.f }, matLambert_GrayBlue);
 
 		//Spheres
 		AddSphere({ -1.75f, 1.f, 0.f }, .75f, matId_Metal_Smooth);
@@ -295,8 +295,8 @@ namespace dae {
 		AddPlane({ 0.f, 0.f, 10.f }, { 0.f, 0.f,-1.f }, matLambert_GrayBlue);
 		AddPlane({ 0.f, 0.f, 0.f }, { 0.f, 1.f,0.f }, matLambert_GrayBlue);
 		AddPlane({ 0.f, 10.f, 0.f }, { 0.f, -1.f,0.f }, matLambert_GrayBlue);
-		AddPlane({ 5.f, 10.f, 0.f }, { -1.f, 0.f,0.f }, matLambert_GrayBlue);
-		AddPlane({ -5.f, 0.f, 10.f }, { 1.f, 0.f,0.f }, matLambert_GrayBlue);
+		AddPlane({ 5.f, 0.f, 0.f }, { -1.f, 0.f,0.f }, matLambert_GrayBlue);
+		AddPlane({ -5.f, 0.f, 0.f }, { 1.f, 0.f,0.f }, matLambert_GrayBlue);
 
 		//Triangle (temp)
 		auto triangle = Triangle{ {-.75f , .5f , .0f } , {-.75f , 2.f, 0.f} , {.75 , .5f ,0.f} };

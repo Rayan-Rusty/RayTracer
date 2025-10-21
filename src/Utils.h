@@ -126,11 +126,16 @@ namespace dae
 			
 			Vector3 P = ray.origin + ray.direction * t;
 
+			
+			Vector3 e1 = triangle.v0 - triangle.v1;
+			Vector3 e2 = triangle.v1 - triangle.v2;
+			Vector3 e3 = triangle.v2 - triangle.v0;
 
-			//for ( )
-			//{
+			Vector3 pVector1 = P - triangle.v1;
+			Vector3 pVector2 = P - triangle.v2;
+			Vector3 pVector3 = P - triangle.v0;
 
-			//}
+
 			if (!ignoreHitRecord)
 			{
 				hitRecord.didHit = true;
@@ -140,7 +145,7 @@ namespace dae
 				hitRecord.materialIndex = triangle.materialIndex;
 			}
 
-
+			return false;
 		}
 
 		inline bool HitTest_Triangle(const Triangle& triangle, const Ray& ray)
