@@ -126,6 +126,11 @@ namespace dae
 			
 			Vector3 P = ray.origin + ray.direction * t;
 
+
+			//for ( )
+			//{
+
+			//}
 			if (!ignoreHitRecord)
 			{
 				hitRecord.didHit = true;

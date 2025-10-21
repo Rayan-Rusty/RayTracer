@@ -40,6 +40,7 @@ namespace dae
 		const std::vector<Sphere>& GetSphereGeometries() const { return m_SphereGeometries; }
 		const std::vector<Light>& GetLights() const { return m_Lights; }
 		const std::vector<Material*> GetMaterials() const { return m_Materials; }
+		const std::vector<Triangle> GetTriangles() const { return m_Triangles; }
 
 	protected:
 		std::string	sceneName;
@@ -49,7 +50,7 @@ namespace dae
 		std::vector<TriangleMesh> m_TriangleMeshGeometries{};
 		std::vector<Light> m_Lights{};
 		std::vector<Material*> m_Materials{};
-		std::vector<Triangle> m_Triangle{};
+		std::vector<Triangle> m_Triangles{};
 
 		Camera m_Camera{};
 

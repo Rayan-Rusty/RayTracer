@@ -55,6 +55,17 @@ namespace dae {
 			}
 		}
 
+		for (const Triangle& triangle : GetTriangles())
+		{
+			if (GeometryUtils::HitTest_Triangle(triangle, ray, tempHit))
+			{
+				if (tempHit.t < closestHit.t)
+				{
+					closestHit = tempHit;
+				}
+			}
+		}
+
 	}
 
 	bool Scene::DoesHit(const Ray& ray) const
@@ -288,11 +299,11 @@ namespace dae {
 		AddPlane({ -5.f, 0.f, 10.f }, { 1.f, 0.f,0.f }, matLambert_GrayBlue);
 
 		//Triangle (temp)
-		//auto triangle = Triangle{ {-.75f , .5f , .0f } , {-.75f , 2.f, 0.f} , {.75 , .5f ,0.f} };
-		//triangle.cullMode = TriangleCullMode::NoCulling;
-		//triangle.materialIndex = matLambert_White;
+		auto triangle = Triangle{ {-.75f , .5f , .0f } , {-.75f , 2.f, 0.f} , {.75 , .5f ,0.f} };
+		triangle.cullMode = TriangleCullMode::NoCulling;
+		triangle.materialIndex = matLambert_White;
 
-		//m_TriangleMeshGeometries.emplace_back(triangle);
+		m_Triangles.emplace_back(triangle);
 
 
 

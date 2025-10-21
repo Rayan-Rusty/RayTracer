@@ -88,7 +88,7 @@ void Renderer::Render(Scene* pScene) const
 					{
 
 						ColorRGB radiance = LightUtils::GetRadiance(light, hitOrigin);
-						finalColor += radiance * materials[closestHit.materialIndex]->Shade(closestHit, lightRay.direction.Normalized(), viewRay.direction.Normalized()) * observedArea;
+						finalColor += radiance * materials[closestHit.materialIndex]->Shade(closestHit, lightRay.direction, viewRay.direction) * observedArea;
 
 					}
 					
