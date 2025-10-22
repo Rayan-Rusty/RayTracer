@@ -88,7 +88,29 @@ namespace dae
 
 
 
+			const float rotationSpeed{ 0.01f };
+			if ((mouseState & SDL_BUTTON_LMASK) == SDL_BUTTON_LMASK)
+			{
+				totalYaw -= mouseX * rotationSpeed * deltaTime;
+			}
 
+			if ((mouseState & SDL_BUTTON_RMASK) == SDL_BUTTON_RMASK)
+			{
+				totalPitch -= mouseY * rotationSpeed * deltaTime;
+			}
+
+			const float cosPitch{ cos(totalPitch) };
+			const float sinPitch{ sin(totalPitch) };
+			const float cosYaw{ cos(totalYaw) };
+			const float sinYaw{ sin(totalYaw) };
+
+			const Matrix xRotation{ Vector4{1, 0, 0, 0}, Vector4{0, cosPitch, sinPitch, 0}, Vector4{0, -sinPitch, cosPitch, 0},  Vector4{0, 0, 0, 1} };
+			const Matrix yRotation{ Vector4{cosYaw, 0, -sinYaw, 0}, Vector4{0, 1, 0, 0}, Vector4{sinYaw, 0, cosYaw, 0},  Vector4{0, 0, 0, 1} };
+
+			const Matrix finalRotation{ xRotation * yRotation };
+
+			forward = finalRotation.TransformVector(Vector3::UnitZ);
+			forward.Normalize();
 
 		
 		}

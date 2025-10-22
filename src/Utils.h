@@ -136,6 +136,10 @@ namespace dae
 			Vector3 pVector3 = P - triangle.v0;
 
 
+			if (Vector3::Dot(Vector3::Cross(e1, pVector1) , triangle.normal) <0) return false;
+			if (Vector3::Dot(Vector3::Cross(e2, pVector2) , triangle.normal) <0) return false;
+			if (Vector3::Dot(Vector3::Cross(e3, pVector3) , triangle.normal) <0) return false;
+
 			if (!ignoreHitRecord)
 			{
 				hitRecord.didHit = true;
@@ -145,7 +149,7 @@ namespace dae
 				hitRecord.materialIndex = triangle.materialIndex;
 			}
 
-			return false;
+			return true;
 		}
 
 		inline bool HitTest_Triangle(const Triangle& triangle, const Ray& ray)
