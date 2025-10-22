@@ -105,16 +105,18 @@ namespace dae
 			//todo: W3
 
 			Vector3 halfVector = (v + l).Normalized();
-			ColorRGB F0 = (m_Metalness) ? m_Albedo : ColorRGB{ 0.04f, 0.04f, 0.04f };
+			ColorRGB F0 = (m_Metalness > 0.5f) ? m_Albedo : ColorRGB{ 0.04f, 0.04f, 0.04f };
+
 			float D = BRDF::NormalDistribution_GGX(hitRecord.normal, halfVector, m_Roughness);
 			ColorRGB F = BRDF::FresnelFunction_Schlick(halfVector, v, F0);
 			float G = BRDF::GeometryFunction_Smith(hitRecord.normal, v, l, m_Roughness);
+
 			float dotVN = Vector3::Dot(v, hitRecord.normal);
 			float dotLN = Vector3::Dot(l, hitRecord.normal);
 
-			float denominator = 4 * std::max(0.001f, dotVN * dotLN); // avoid divide by zero
+			float denominator = 4 * ( dotVN * dotLN); // avoid divide by zero
 			ColorRGB specular = (D * F * G) / denominator;
-			ColorRGB kd = (m_Metalness) ? ColorRGB{ 0,0,0 } : ColorRGB{ 1.f, 1.f, 1.f } - F0;
+			ColorRGB kd = (m_Metalness > 0) ? ColorRGB{ 0,0,0 } : ColorRGB{ 1.f, 1.f, 1.f } - F0;
 			ColorRGB Diffuse = BRDF::Lambert(kd, m_Albedo);
 
 			ColorRGB finalColor = specular + Diffuse;

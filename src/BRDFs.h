@@ -74,12 +74,12 @@ namespace dae
 		static float NormalDistribution_GGX(const Vector3& n, const Vector3& h, float roughness)
 		{
 			//todo: W3
-			float angle = powf(roughness , 2);
+			float a = powf(roughness , 2);
 
 			float dotNH = powf(Vector3::Dot(n, h), 2);
-			float dotNHangle = dotNH * (angle - 1.f) + 1.f;
+			float dotNHangle = dotNH * (a - 1.f) + 1.f;
 
-			float D = angle / (PI * powf(dotNHangle, 2));
+			float D = powf(a, 2) / (PI * powf(dotNH * (powf(a, 2) - 1) + 1, 2));
 			return D;
 		}
 
@@ -98,7 +98,8 @@ namespace dae
 			// k = alpha / 2
 
 			float angle = powf(roughness, 2);
-			float k = angle / 2;
+
+			float k = powf(angle  + 1 , 2) / 8;
 
 			float G1 = (Vector3::Dot(n, v)) / (Vector3::Dot(n, v) * (1 - k) + k);
 

@@ -254,7 +254,7 @@ namespace dae {
 		const auto matLambert_GrayBlue = AddMaterial(new Material_Lambert({ 0.49f, 0.57f,0.57f }, 1.f));
 		// Dielectrics
 		const unsigned char matId_Dielectric_Smooth = AddMaterial(new Material_CookTorrence{ ColorRGB{.75f,.75f, .75f}, 0.0f, 1.f }); // Grey, smooth
-		const unsigned char matId_Dielectric_Mid = AddMaterial(new Material_CookTorrence{ ColorRGB{.75f,.75f, .75f}, 0.0f, 0.4f }); // Grey, mid roughness
+		const unsigned char matId_Dielectric_Mid = AddMaterial(new Material_CookTorrence{ ColorRGB{.75f,.75f, .75f}, 0.0f, 0.6f }); // Grey, mid roughness
 		const unsigned char matId_Dielectric_Rough = AddMaterial(new Material_CookTorrence{ ColorRGB{.75f,.75f, .75f}, 0.0f, .1f }); // Grey, rough
 
 		//Spheres
