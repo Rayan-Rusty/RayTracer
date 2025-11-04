@@ -76,6 +76,7 @@ namespace dae
 		{
 			//todo W1
 			// t = ( oPlane * oRay )* n / d * n
+			
 			float t = Vector3::Dot((plane.origin - ray.origin) , plane.normal ) / Vector3::Dot(ray.direction , plane.normal);
 			Vector3 P = ray.origin + t * ray.direction;
 
@@ -112,33 +113,48 @@ namespace dae
 			//todo W5
 
 			Vector3 a = triangle.v1 - triangle.v0;
-			Vector3 b = triangle.v2 - triangle.v1;
+			Vector3 b = triangle.v2 - triangle.v0;
 
 			Vector3 n = Vector3::Cross(a, b);
 
 			if (AreEqual(Vector3::Dot(n, ray.direction), 0)) return false;
 
-			Vector3 L = { triangle.v0 - ray.origin};
+			Vector3 L { triangle.v0 - ray.origin};
 			
 			float t = Vector3::Dot(L, n) / Vector3::Dot(ray.direction, n);
+
+			const float dot = Vector3::Dot(triangle.normal, ray.direction);
+
+			switch (triangle.cullMode)
+			{
+			case TriangleCullMode::BackFaceCulling:
+				if (dot > 0) return false;
+				break;
+
+			case TriangleCullMode::FrontFaceCulling:
+				if (dot < 0) return false;
+				break;
+			case TriangleCullMode::NoCulling:
+				break;
+			}
 
 			if (t > ray.max || t < ray.min ) return false;
 			
 			Vector3 P = ray.origin + ray.direction * t;
 
 			
-			Vector3 e1 = triangle.v0 - triangle.v1;
-			Vector3 e2 = triangle.v1 - triangle.v2;
-			Vector3 e3 = triangle.v2 - triangle.v0;
+			Vector3 e1 = triangle.v1 - triangle.v0;
+			Vector3 e2 = triangle.v2 - triangle.v1;
+			Vector3 e3 = triangle.v0- triangle.v2;
 
 			Vector3 pVector1 = P - triangle.v1;
 			Vector3 pVector2 = P - triangle.v2;
 			Vector3 pVector3 = P - triangle.v0;
-
-
 			if (Vector3::Dot(Vector3::Cross(e1, pVector1) , triangle.normal) <0) return false;
 			if (Vector3::Dot(Vector3::Cross(e2, pVector2) , triangle.normal) <0) return false;
 			if (Vector3::Dot(Vector3::Cross(e3, pVector3) , triangle.normal) <0) return false;
+
+
 
 			if (!ignoreHitRecord)
 			{
@@ -161,9 +177,33 @@ namespace dae
 #pragma region TriangeMesh HitTest
 		inline bool HitTest_TriangleMesh(const TriangleMesh& mesh, const Ray& ray, HitRecord& hitRecord, bool ignoreHitRecord = false)
 		{
-			//todo W5
-			throw std::runtime_error("Not Implemented Yet");
-			return false;
+			bool didHit = false;
+			HitRecord tempHit{};
+			hitRecord.t = FLT_MAX;
+
+			for (size_t i = 0; i < mesh.indices.size(); i += 3)
+			{
+				const Vector3 v0 = mesh.transformedPositions[mesh.indices[i]];
+				const Vector3 v1 = mesh.transformedPositions[mesh.indices[i + 1]];
+				const Vector3 v2 = mesh.transformedPositions[mesh.indices[i + 2]];
+
+				Triangle tempTriangle{ v0, v1, v2 };
+				tempTriangle.cullMode = mesh.cullMode; 
+				tempTriangle.materialIndex = mesh.materialIndex;
+				tempTriangle.normal = mesh.transformedNormals[i / 3];
+
+				if (GeometryUtils::HitTest_Triangle(tempTriangle, ray, tempHit))
+				{
+					if (tempHit.t < hitRecord.t)
+					{
+						hitRecord = tempHit;
+						hitRecord.didHit = true;
+						didHit = true;
+					}
+				}
+			}
+
+			return didHit;
 		}
 
 		inline bool HitTest_TriangleMesh(const TriangleMesh& mesh, const Ray& ray)

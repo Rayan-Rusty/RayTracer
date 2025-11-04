@@ -2,6 +2,7 @@
 #include <stdexcept>
 #include <vector>
 #include "Math.h"
+#include <iostream>
 
 namespace dae
 {
@@ -122,14 +123,58 @@ namespace dae
 
 		void CalculateNormals()
 		{
-			throw std::runtime_error("Not Implemented Yet");
+
+
+			for (size_t i = 0; i < indices.size(); i+=3)
+			{
+				const Vector3 v0 = positions[indices[i]];
+				const Vector3 v1 = positions[indices[i + 1]];
+				const Vector3 v2 = positions[indices[i + 2]];
+
+
+
+				Vector3 e1 = v1 - v0;
+				Vector3 e2 = v2 - v0;
+
+
+				Vector3 normal = Vector3::Cross(e1, e2).Normalized();
+				normals.emplace_back(normal);
+			}
 		}
 
 		void UpdateTransforms()
 		{
-			throw std::runtime_error("Not Implemented Yet");
-			//Calculate Final Transform 
+
+			const auto finalTransform = translationTransform * rotationTransform * scaleTransform;
+			const auto normalMatrix = Matrix::Inverse(rotationTransform * scaleTransform).Transpose();
+
+			transformedPositions.reserve(positions.size());
+			transformedNormals.reserve(normals.size());
+			
+			transformedPositions.clear();
+			transformedNormals.clear();
+
+			// 2. Transform Positions (positions > transformedPositions)
+			// 3. Transform Normals (normals > transformedNormals)
+
+			for (size_t i = 0; i < positions.size(); ++i)
+			{
+				transformedPositions.emplace_back( finalTransform.TransformPoint(positions[i]));
+
+			}
+
+			for (size_t i = 0; i < normals.size(); ++i)
+			{
+				transformedNormals.emplace_back( normalMatrix.TransformVector(normals[i]).Normalized());
+			}
+
+
+			
+
+			//Calculate Final Transform
 			//const auto finalTransform = ...
+
+
 
 			//Transform Positions (positions > transformedPositions)
 			//...

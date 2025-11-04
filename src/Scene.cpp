@@ -30,8 +30,8 @@ namespace dae {
 	{
 		//todo W1
 		HitRecord tempHit{};
-		closestHit.t = FLT_MAX;
-		closestHit.didHit = false;
+
+
 		for (const Sphere& sphere : GetSphereGeometries())
 		{
 			if (GeometryUtils::HitTest_Sphere(sphere, ray, tempHit))
@@ -55,9 +55,9 @@ namespace dae {
 			}
 		}
 
-		for (const Triangle& triangle : GetTriangles())
+		for (const auto& triangle : GetTriangleMesh())
 		{
-			if (GeometryUtils::HitTest_Triangle(triangle, ray, tempHit))
+			if (GeometryUtils::HitTest_TriangleMesh(triangle, ray, tempHit))
 			{
 				if (tempHit.t < closestHit.t)
 				{
@@ -65,6 +65,8 @@ namespace dae {
 				}
 			}
 		}
+
+
 
 	}
 
@@ -84,6 +86,16 @@ namespace dae {
 		for (const Plane& plane : GetPlaneGeometries())
 		{
 			if (GeometryUtils::HitTest_Plane(plane, ray))
+			{
+				return true;
+			}
+		}
+
+
+
+		for (const auto& triangle : GetTriangleMesh())
+		{
+			if (GeometryUtils::HitTest_TriangleMesh(triangle, ray))
 			{
 				return true;
 			}
@@ -248,9 +260,9 @@ namespace dae {
 
 		m_Camera.fovAngle = 45.f;
 		//default: Material id0 >> SolidColor Material (RED)
-		const unsigned char matId_Metal_Smooth = AddMaterial(new Material_CookTorrence{ ColorRGB{0.972f, 0.960f, 0.915f}, 1.0f, 1.f }); // Copper, smooth
-		const unsigned char matId_Metal_Mid = AddMaterial(new Material_CookTorrence{ ColorRGB{0.972f, 0.960f, 0.915f}, 1.0f, 0.6f }); // Copper, mid roughness
-		const unsigned char matId_Metal_Rough = AddMaterial(new Material_CookTorrence{ ColorRGB{0.972f, 0.960f, 0.915f}, 1.0f, 1.0f }); // Copper, rough
+		const unsigned char matId_Metal_Smooth = AddMaterial(new Material_CookTorrence{ ColorRGB{0.972f, 0.960f, 0.915f}, 1.0f, 1.f });
+		const unsigned char matId_Metal_Mid = AddMaterial(new Material_CookTorrence{ ColorRGB{0.972f, 0.960f, 0.915f}, 1.0f, 0.6f });
+		const unsigned char matId_Metal_Rough = AddMaterial(new Material_CookTorrence{ ColorRGB{0.972f, 0.960f, 0.915f}, 1.0f, 0.1f }); 
 		const auto matLambert_GrayBlue = AddMaterial(new Material_Lambert({ 0.49f, 0.57f,0.57f }, 1.f));
 		// Dielectrics
 		const unsigned char matId_Dielectric_Smooth = AddMaterial(new Material_CookTorrence{ ColorRGB{.75f,.75f, .75f}, 0.0f, 1.f }); // Grey, smooth
@@ -283,6 +295,8 @@ namespace dae {
 	{
 		m_Camera.origin = { 0.f , 1.f , -5.f };
 		m_Camera.fovAngle = 45.f;
+		m_Camera.totalYaw =  0 ;
+
 
 		//default: Material id0 >> SolidColor Material (RED)
 
@@ -299,17 +313,28 @@ namespace dae {
 		AddPlane({ -5.f, 0.f, 0.f }, { 1.f, 0.f,0.f }, matLambert_GrayBlue);
 
 		//Triangle (temp)
-		auto triangle = Triangle{ {-.75f , .5f , .0f } , {-.75f , 2.f, 0.f} , {.75 , .5f ,0.f} };
-		triangle.cullMode = TriangleCullMode::NoCulling;
-		triangle.materialIndex = matLambert_White;
+		//auto triangle = Triangle{ {-.75f , .5f , .0f } , {-.75f , 2.f, 0.f} , {.75 , .5f ,0.f} };
+		//triangle.cullMode = TriangleCullMode::NoCulling;
+		//triangle.materialIndex = matLambert_White;
 
-		m_Triangles.emplace_back(triangle);
+		//m_Triangles.emplace_back(triangle);
+
+		const auto triangleMesh = AddTriangleMesh(TriangleCullMode::NoCulling, matLambert_White);
+		triangleMesh->positions = { {-.75f, -1.f, .0f}, {-.75f, 1.f, .0f}, {.75f, 1.f, 1.f}, {.75f, -1.f, 0.f} };
+
+		triangleMesh->indices =
+		{
+			0,1,2, // triangle 1
+			0,2,3 // triangle 2
+		};
+
+		triangleMesh->CalculateNormals();
+		triangleMesh->UpdateTransforms();
 
 
-
-
-		AddPointLight({ 0.f , 5.f , 5.f }, 25.f, colors::White);
-		AddPointLight({ 0.f , 2.5f , -5.f }, 25.f, colors::White);
+		AddPointLight({ 0.f , 5.f, 5.f }, 50.f, ColorRGB{ 1.f , .61f , .45f });
+		AddPointLight({ -2.5f , 5.f, -5.f }, 70.f, ColorRGB{ 1.f , .8f , .45f });
+		AddPointLight({ 2.5f , 2.5f, -5.f }, 50.f, ColorRGB{ .34f , .47f , .68f });
 
 
 

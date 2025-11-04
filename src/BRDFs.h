@@ -44,7 +44,7 @@ namespace dae
 			//Vector3 reflect = -l - 2 * (Vector3::Dot(-l, n)) * n;
 			Vector3 reflect =Vector3::Reflect(-l , n);
 			float angle = Vector3::Dot(reflect, v);
-
+			
 			const float  phongReflection =(ks * powf(angle, exp));
 			return {phongReflection,phongReflection, phongReflection };
 		}
@@ -60,6 +60,7 @@ namespace dae
 		{
 			//todo: W3
 			ColorRGB oneLessF0 = colors::White - f0;
+			//f_ + (1 - F0) (1 - (h * v) )^5
 			ColorRGB F = f0 + (oneLessF0) * powf(1 - Vector3::Dot(v, h), 5);
 			return F;
 		}
@@ -74,8 +75,14 @@ namespace dae
 		static float NormalDistribution_GGX(const Vector3& n, const Vector3& h, float roughness)
 		{
 			//todo: W3
-			float a = powf(roughness , 2);
 
+			//angle = roughness^2
+
+			// angle^2 / pi * (( n* h)^2 * (angle^2 - 1) + 1)^2
+			float a = powf(roughness , 2);
+			
+
+			//(n * h) ^ 2
 			float dotNH = powf(Vector3::Dot(n, h), 2);
 			float dotNHangle = dotNH * (a - 1.f) + 1.f;
 
@@ -97,9 +104,8 @@ namespace dae
 			//G1 (v) = n * v / (n * v ) (1 - k) + k
 			// k = alpha / 2
 
-			float angle = powf(roughness, 2);
-
-			float k = powf(angle  + 1 , 2) / 8;
+			float angle = roughness * roughness;
+			float k = (angle + 1) * ( angle + 1) / 8;
 
 			float G1 = (Vector3::Dot(n, v)) / (Vector3::Dot(n, v) * (1 - k) + k);
 
@@ -117,7 +123,9 @@ namespace dae
 		static float GeometryFunction_Smith(const Vector3& n, const Vector3& v, const Vector3& l, float roughness)
 		{
 			//todo: W3
-			return GeometryFunction_SchlickGGX(n, v, roughness) * GeometryFunction_SchlickGGX(n, l, roughness);
+			float Gv = GeometryFunction_SchlickGGX(n, v, roughness);
+			float Gl = GeometryFunction_SchlickGGX(n, l, roughness);
+			return Gv * Gl;
 		}
 
 	}

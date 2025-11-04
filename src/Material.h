@@ -104,6 +104,9 @@ namespace dae
 		{
 			//todo: W3
 
+			//determine F0 value -> (0.4 0.4 0.4)
+
+
 			Vector3 halfVector = (v + l).Normalized();
 			ColorRGB F0 = (m_Metalness > 0.5f) ? m_Albedo : ColorRGB{ 0.04f, 0.04f, 0.04f };
 
@@ -116,7 +119,7 @@ namespace dae
 
 			float denominator = 4 * ( dotVN * dotLN); // avoid divide by zero
 			ColorRGB specular = (D * F * G) / denominator;
-			ColorRGB kd = (m_Metalness > 0) ? ColorRGB{ 0,0,0 } : ColorRGB{ 1.f, 1.f, 1.f } - F0;
+			ColorRGB kd = (m_Metalness > 0) ? ColorRGB{ 0,0,0 } : ColorRGB{ 1.f, 1.f, 1.f } - F;
 			ColorRGB Diffuse = BRDF::Lambert(kd, m_Albedo);
 
 			ColorRGB finalColor = specular + Diffuse;
